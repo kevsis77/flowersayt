@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная | Bloom & Petal - Цветы на все случаи жизни</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Bloom & Petal</span>
+                </div>
+
+                <nav class="main-nav">
+                    <a href="home.html" class="nav-link active">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+                    <a href="catalog.html" class="nav-link">
+                        <i class="fas fa-store"></i> Каталог
+                    </a>
+                    <a href="#" class="nav-link" id="categoriesToggle">
+                        <i class="fas fa-gift"></i> Праздники
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-user-circle"></i> Кабинет
+                    </a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i> Корзина
+                        <span class="cart-count">0</span>
+                    </a>
+                </nav>
+
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Гость</span>
+                    <div class="user-actions" id="userActions">
+                        <!-- Будет заполнено через JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Выпадающее меню категорий -->
+            <div class="categories-dropdown" id="categoriesDropdown">
+                <div class="categories-grid">
+                    <div class="category-section">
+                        <h4>Праздники</h4>
+                        <a href="#" class="category-link" data-category="birthday">
+                            <i class="fas fa-birthday-cake"></i> День рождения
+                        </a>
+                        <a href="#" class="category-link" data-category="new-year">
+                            <i class="fas fa-tree"></i> Новый год
+                        </a>
+                        <a href="#" class="category-link" data-category="wedding">
+                            <i class="fas fa-ring"></i> Свадьба
+                        </a>
+                        <a href="#" class="category-link" data-category="valentine">
+                            <i class="fas fa-heart"></i> День влюбленных
+                        </a>
+                        <a href="#" class="category-link" data-category="march8">
+                            <i class="fas fa-female"></i> 8 марта
+                        </a>
+                    </div>
+
+                    <div class="category-section">
+                        <h4>События</h4>
+                        <a href="#" class="category-link" data-category="anniversary">
+                            <i class="fas fa-glass-cheers"></i> Юбилей
+                        </a>
+                        <a href="#" class="category-link" data-category="graduation">
+                            <i class="fas fa-graduation-cap"></i> Выпускной
+                        </a>
+                        <a href="#" class="category-link" data-category="baby">
+                            <i class="fas fa-baby"></i> Рождение ребенка
+                        </a>
+                        <a href="#" class="category-link" data-category="apology">
+                            <i class="fas fa-hands-helping"></i> Извинения
+                        </a>
+                        <a href="#" class="category-link" data-category="thanks">
+                            <i class="fas fa-hand-holding-heart"></i> Благодарность
+                        </a>
+                    </div>
+
+                    <div class="category-section">
+                        <h4>Настроение</h4>
+                        <a href="#" class="category-link" data-category="love">
+                            <i class="fas fa-heart"></i> Любовь
+                        </a>
+                        <a href="#" class="category-link" data-category="romance">
+                            <i class="fas fa-kiss-wink-heart"></i> Романтика
+                        </a>
+                        <a href="#" class="category-link" data-category="friendship">
+                            <i class="fas fa-user-friends"></i> Дружба
+                        </a>
+                        <a href="#" class="category-link" data-category="sympathy">
+                            <i class="fas fa-hands"></i> Сочувствие
+                        </a>
+                        <a href="#" class="category-link" data-category="congratulations">
+                            <i class="fas fa-trophy"></i> Поздравления
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Цветы, которые говорят за вас</h1>
+                <p class="hero-subtitle">Доставка свежих цветов в Москве за 2 часа. Более 1000 букетов на любой случай.
+                </p>
+                <div class="hero-buttons">
+                    <a href="catalog.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-shopping-cart"></i> Выбрать букет
+                    </a>
+                    <a href="#weekly-hit" class="btn btn-outline btn-large">
+                        <i class="fas fa-crown"></i> Хит недели
+                    </a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <i class="fas fa-truck"></i>
+                    <div>
+                        <h3>2 часа</h3>
+                        <p>доставка по Москве</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-gift"></i>
+                    <div>
+                        <h3>1000+</h3>
+                        <p>букетов в каталоге</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <h3>4.9</h3>
+                        <p>рейтинг клиентов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фильтры товаров -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-header">
+                <h2>Популярные цветы</h2>
+                <div class="sort-controls">
+                    <span class="sort-label">Сортировать:</span>
+                    <div class="sort-buttons">
+                        <button class="sort-btn active" data-sort="popular">
+                            <i class="fas fa-fire"></i> Популярнее
+                        </button>
+                        <button class="sort-btn" data-sort="cheap">
+                            <i class="fas fa-arrow-down"></i> Дешевле
+                        </button>
+                        <button class="sort-btn" data-sort="expensive">
+                            <i class="fas fa-arrow-up"></i> Дороже
+                        </button>
+                        <button class="sort-btn" data-sort="new">
+                            <i class="fas fa-bell"></i> Новые
+                        </button>
+                        <button class="sort-btn" data-sort="rating">
+                            <i class="fas fa-star"></i> По рейтингу
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка товаров -->
+    <section class="products-grid-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Товары будут загружены через JavaScript -->
+            </div>
+
+            <div class="load-more">
+                <button id="loadMoreBtn" class="btn btn-outline">
+                    <i class="fas fa-redo"></i> Показать еще
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хиты продаж -->
+    <section class="weekly-hit" id="weekly-hit">
+        <div class="container">
+            <div class="section-header">
+                <h2>Хит недели</h2>
+                <p>Самые популярные букеты этой недели</p>
+            </div>
+            <div class="hit-products" id="hitProducts">
+                <!-- Хиты будут загружены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Цветы по случаю</h2>
+                <p>Подберите идеальный букет для любого события</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Категории будут загружены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставим букет в течение 2 часов по Москве</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Свежие цветы</h3>
+                    <p>Только свежие цветы от проверенных поставщиков</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Подарочная упаковка</h3>
+                    <p>Бесплатная упаковка для всех букетов</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Удобная оплата</h3>
+                    <p>Оплата онлайн или при получении</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Bloom & Petal</span>
+                    </div>
+                    <p class="footer-description">
+                        Цветочный магазин с доставкой по Москве. Свежие цветы, букеты и композиции на любой случай.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Категории</h4>
+                    <a href="#" class="footer-link">Праздничные букеты</a>
+                    <a href="#" class="footer-link">Свадебные цветы</a>
+                    <a href="#" class="footer-link">Цветы в горшках</a>
+                    <a href="#" class="footer-link">Розы</a>
+                    <a href="#" class="footer-link">Тюльпаны</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Компания</h4>
+                    <a href="#" class="footer-link">О нас</a>
+                    <a href="#" class="footer-link">Доставка и оплата</a>
+                    <a href="#" class="footer-link">Контакты</a>
+                    <a href="#" class="footer-link">Отзывы</a>
+                    <a href="#" class="footer-link">Вакансии</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> info@bloom-petal.ru</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Цветочная, 15</p>
+                        <p><i class="fas fa-clock"></i> Ежедневно 9:00-21:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bloom & Petal. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Модальное окно товара -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Контент будет загружен через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

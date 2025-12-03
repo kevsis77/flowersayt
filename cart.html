@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина | Bloom & Petal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Bloom & Petal</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="cart.html" class="nav-link active">Корзина</a>
+                    <a href="dashboard.html" class="nav-link">Личный кабинет</a>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name"></span>
+                    <button id="logoutBtn" class="btn btn-outline btn-small">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Корзина покупок</h1>
+                <a href="catalog.html" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Продолжить покупки
+                </a>
+            </div>
+
+            <div class="cart-layout">
+                <div class="cart-items" id="cartItems">
+                    <!-- Товары будут загружены через JavaScript -->
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Ваша корзина пуста</h2>
+                        <p>Добавьте товары из каталога</p>
+                        <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3>Итоги заказа</h3>
+
+                    <div class="summary-row">
+                        <span>Товары (0)</span>
+                        <span id="itemsTotal">0 ₽</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Доставка</span>
+                        <span id="deliveryCost">0 ₽</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Итого</span>
+                        <span id="orderTotal">0 ₽</span>
+                    </div>
+
+                    <div class="delivery-options">
+                        <h4>Доставка</h4>
+                        <label class="radio">
+                            <input type="radio" name="delivery" value="courier" checked>
+                            <span>Курьером (2-3 часа) - 300 ₽</span>
+                        </label>
+                        <label class="radio">
+                            <input type="radio" name="delivery" value="pickup">
+                            <span>Самовывоз (бесплатно)</span>
+                        </label>
+                    </div>
+
+                    <button id="checkoutBtn" class="btn btn-primary btn-large" disabled>
+                        <i class="fas fa-credit-card"></i> Оформить заказ
+                    </button>
+
+                    <p class="secure-payment">
+                        <i class="fas fa-lock"></i> Безопасная оплата
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>

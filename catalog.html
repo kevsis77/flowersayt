@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог цветов | Bloom & Petal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/catalog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Bloom & Petal</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link active">Каталог</a>
+                    <a href="cart.html" class="nav-link">Корзина</a>
+                    <a href="dashboard.html" class="nav-link">Личный кабинет</a>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name"></span>
+                    <button id="logoutBtn" class="btn btn-outline btn-small">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog">
+        <div class="container">
+            <div class="catalog-header">
+                <h1>Каталог цветов</h1>
+                <p class="catalog-description">Выберите идеальные цветы для любого случая</p>
+
+                <div class="catalog-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Поиск цветов...">
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="bouquet">Букеты</button>
+                        <button class="filter-btn" data-filter="pot">В горшках</button>
+                        <button class="filter-btn" data-filter="composition">Композиции</button>
+                        <button class="filter-btn" data-filter="rose">Розы</button>
+                    </div>
+
+                    <div class="sort-box">
+                        <select id="sortSelect">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">По возрастанию цены</option>
+                            <option value="price-desc">По убыванию цены</option>
+                            <option value="name">По названию</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Товары будут загружены через JavaScript -->
+            </div>
+
+            <div class="catalog-info">
+                <div class="info-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Бесплатная доставка</h3>
+                    <p>При заказе от 3000 рублей</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Подарочная упаковка</h3>
+                    <p>Бесплатно для всех букетов</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Доставка за 2 часа</h3>
+                    <p>По Москве в пределах МКАД</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+
+</html>

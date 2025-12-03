@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Petal | Цветочный магазин</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Bloom & Petal</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="cart.html" class="nav-link">Корзина</a>
+                    <a href="dashboard.html" class="nav-link">Личный кабинет</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран авторизации -->
+    <main class="main-auth">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo-large">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h1>Bloom & Petal</h1>
+                <p class="subtitle">Где каждый цветок рассказывает историю</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" id="loginTab">Вход</button>
+                <button class="tab" id="registerTab">Регистрация</button>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="Email или имя пользователя" required>
+                    <div class="error-message" id="loginUsernameError"></div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Запомнить меня</span>
+                    </label>
+                    <a href="#" id="forgotPasswordLink" class="link">Забыли пароль?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerName" placeholder="ФИО" required>
+                    <div class="error-message" id="registerNameError"></div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <div class="error-message" id="registerEmailError"></div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-user-circle"></i>
+                    <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
+                    <div class="error-message" id="registerUsernameError"></div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Пароль" required>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <div class="error-message" id="registerPasswordError"></div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerConfirmPassword" placeholder="Подтвердите пароль" required>
+                    <div class="error-message" id="registerConfirmPasswordError"></div>
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <span>Я согласен с <a href="#" class="link">условиями использования</a></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>Или войдите через</span>
+            </div>
+
+            <div class="social-auth">
+                <button class="social-btn google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+            </div>
+
+            <p class="auth-switch" id="toggleText">
+                Нет аккаунта? <a href="#" id="toggleLink">Зарегистрируйтесь</a>
+            </p>
+        </div>
+
+        <!-- Фоновые изображения -->
+        <div class="auth-background">
+            <div class="flower-bg flower-1"><i class="fas fa-spa"></i></div>
+            <div class="flower-bg flower-2"><i class="fas fa-seedling"></i></div>
+            <div class="flower-bg flower-3"><i class="fas fa-heart"></i></div>
+        </div>
+    </main>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Скрипты -->
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Bloom & Petal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Bloom & Petal</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="cart.html" class="nav-link">Корзина</a>
+                    <a href="dashboard.html" class="nav-link active">Личный кабинет</a>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name"></span>
+                    <button id="logoutBtn" class="btn btn-outline btn-small">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Личный кабинет</h1>
+                <p class="welcome-text">Добро пожаловать, <span class="user-name"></span>!</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Боковая панель -->
+                <aside class="sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3 class="user-name"></h3>
+                        <p class="user-email"></p>
+                        <p class="member-since">Участник с <span id="memberSince"></span></p>
+                    </div>
+
+                    <nav class="dashboard-nav">
+                        <button class="nav-item active" data-section="profile">
+                            <i class="fas fa-user"></i> Профиль
+                        </button>
+                        <button class="nav-item" data-section="orders">
+                            <i class="fas fa-shopping-bag"></i> Заказы
+                        </button>
+                        <button class="nav-item" data-section="favorites">
+                            <i class="fas fa-heart"></i> Избранное
+                        </button>
+                        <button class="nav-item" data-section="cart">
+                            <i class="fas fa-shopping-cart"></i> Корзина
+                        </button>
+                        <button class="nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i> Настройки
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Основной контент -->
+                <div class="dashboard-content">
+                    <!-- Секция профиля -->
+                    <section id="profileSection" class="content-section active">
+                        <h2>Мой профиль</h2>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>ФИО</label>
+                                    <input type="text" id="profileName" placeholder="Введите ваше ФИО">
+                                </div>
+                                <div class="input-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" placeholder="Введите ваш email">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Телефон</label>
+                                    <input type="tel" id="profilePhone" placeholder="+7 (999) 123-45-67">
+                                </div>
+                                <div class="input-group">
+                                    <label>Адрес доставки</label>
+                                    <input type="text" id="profileAddress" placeholder="Введите адрес доставки">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Сохранить изменения
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Секция заказов -->
+                    <section id="ordersSection" class="content-section">
+                        <h2>Мои заказы</h2>
+                        <div class="orders-list" id="ordersList">
+                            <!-- Заказы будут загружены через JavaScript -->
+                            <div class="empty-state">
+                                <i class="fas fa-shopping-bag"></i>
+                                <h3>У вас пока нет заказов</h3>
+                                <p>Сделайте свой первый заказ в нашем каталоге!</p>
+                                <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Секция избранного -->
+                    <section id="favoritesSection" class="content-section">
+                        <h2>Избранное</h2>
+                        <div class="favorites-grid" id="favoritesList">
+                            <!-- Избранные товары будут загружены через JavaScript -->
+                            <div class="empty-state">
+                                <i class="fas fa-heart"></i>
+                                <h3>В избранном пусто</h3>
+                                <p>Добавляйте понравившиеся товары в избранное!</p>
+                                <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Секция корзины -->
+                    <section id="cartSection" class="content-section">
+                        <h2>Корзина</h2>
+                        <div class="cart-container" id="cartContainer">
+                            <!-- Корзина будет загружена через JavaScript -->
+                            <div class="empty-state">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3>Корзина пуста</h3>
+                                <p>Добавьте товары в корзину из каталога!</p>
+                                <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Секция настроек -->
+                    <section id="settingsSection" class="content-section">
+                        <h2>Настройки</h2>
+                        <div class="settings-form">
+                            <div class="setting-item">
+                                <h3>Уведомления</h3>
+                                <label class="checkbox">
+                                    <input type="checkbox" id="notifyEmail" checked>
+                                    <span>Email уведомления</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" id="notifySMS">
+                                    <span>SMS уведомления</span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <h3>Смена пароля</h3>
+                                <div class="input-group">
+                                    <label>Текущий пароль</label>
+                                    <input type="password" id="currentPassword" placeholder="Введите текущий пароль">
+                                </div>
+                                <div class="input-group">
+                                    <label>Новый пароль</label>
+                                    <input type="password" id="newPassword" placeholder="Введите новый пароль">
+                                </div>
+                                <div class="input-group">
+                                    <label>Повторите новый пароль</label>
+                                    <input type="password" id="confirmNewPassword" placeholder="Повторите новый пароль">
+                                </div>
+                                <button class="btn btn-primary">Изменить пароль</button>
+                            </div>
+
+                            <div class="setting-item danger-zone">
+                                <h3>Опасная зона</h3>
+                                <p>Удаление аккаунта необратимо. Все ваши данные будут потеряны.</p>
+                                <button id="deleteAccountBtn" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> Удалить аккаунт
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Скрипты -->
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
